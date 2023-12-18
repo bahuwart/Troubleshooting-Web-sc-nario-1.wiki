@@ -1,3 +1,4 @@
+Basil Huwart, le 18/12/2023, 2TL1
 # TroubleShooting Web Scénario 1
 J’ai d’abord lancer tous les postes, le DHCP, resolver et SOA. Ensuite j’ai testé la connectivité DNS avec l’outil Dig depuis le poste client 2.
 D’abord un dig du nom de la machine web, en l’occurrence dig www.formation.lab
