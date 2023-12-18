@@ -1,6 +1,6 @@
 Basil Huwart, le 18/12/2023, 2TL1
 # TroubleShooting Web Scénario 1
-J’ai d’abord lancer tous les postes, le DHCP, resolver et SOA. Ensuite j’ai testé la connectivité DNS avec l’outil Dig depuis le poste client 2.
+J’ai d’abord lancé tous les postes, le DHCP, resolver et SOA. Ensuite j’ai testé la connectivité DNS avec l’outil Dig depuis le poste client 2.
 D’abord un dig du nom de la machine web, en l’occurrence dig www.formation.lab
 
 ![Capture d'écran 2023-12-18 133313](https://github.com/bahuwart/Troubleshooting-Web-sc-nario-1/assets/116923453/3ec506bb-d750-419a-a44f-52a0356d80bb)
