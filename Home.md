@@ -34,11 +34,13 @@ Lançons une trace Wireshark entre le poste client et le switch pour voir d’o�
 
 ![Capture d'écran 2023-12-18 134741](https://github.com/bahuwart/Troubleshooting-Web-sc-nario-1/assets/116923453/08bf1546-ae00-4094-aa0c-e4c58fc4a2d2)
 
-Il semblerait que le problème vienne de la couche transport avec TCP : 
+Il semblerait que le problème vienne de la couche transport avec TCP, en effet la connexion ne se fait pas, le flag Syn indique que la connexion a été brutalement arrêtée.
 
-![Capture d'écran 2023-12-18 134809](https://github.com/bahuwart/Troubleshooting-Web-sc-nario-1/assets/116923453/98838404-1ce3-4cba-a3f4-fb9578d19268)
+Grâce à l'outil netstat qui permet d'analyser les problèmes lié à TCP, nous allons analyser le problème en profondeur.
 
-En étant allé voir dans le fichier apache2.conf avant de lancer cette trace, j’avais vu que le service apache écoutait sur le port 8080 et pas sur le port 80. Le service fait donc des requêtes TCP sur le mauvais port.
+![Capture d'écran 2023-12-18 153511](https://github.com/bahuwart/Troubleshooting-Web-sc-nario-1/assets/116923453/a27a1f89-c0c6-47ee-9cff-00c6d495b50c)
+
+Nous voyons que le problème est dû au port qui n'est pas le bon. En effet, sur la Trace Wireshark le poste client essayait de se connecter sur le port 80 or le service web est configuré sur le port 8080. Le service fait des requêtes TCP sur le mauvais port.
 L’erreur vient donc du fichier apache2.conf, je modifie la ligne Listen 8080 dans le fichier de configuration en la changeant par Listen 80.
 Maintenant tout fonctionne parfaitement. (j’ai aussi modifié le code de index.html pour avoir une page plus simple) 
 
